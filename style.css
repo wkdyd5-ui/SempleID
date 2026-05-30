@@ -1,0 +1,244 @@
+/* ===== Brand variables (여기만 바꾸면 전체 톤 변경 가능) ===== */
+:root{
+  --bg1:#0b1220;
+  --bg2:#0f1b33;
+
+  --card:#0f1a2f;
+  --card2:#0c1528;
+
+  --text:#eef3ff;
+  --muted:#b9c7e6;
+
+  --accent:#6ee7ff;
+  --accent2:#7c5cff;
+  --good:#60ffa6;
+
+  --border: rgba(255,255,255,.10);
+  --shadow: 0 24px 60px rgba(0,0,0,.45);
+
+  --radius: 38px;
+  --radiusSm: 22px;
+
+  --font: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo",
+          "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Malgun Gothic", sans-serif;
+
+  --titleSize: 58px;
+  --subtitleSize: 28px;
+  --h2Size: 30px;
+  --bodySize: 26px;
+  --smallSize: 22px;
+
+  --pad: 74px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: var(--font);
+  background: radial-gradient(1200px 1200px at 18% 8%, rgba(124,92,255,.30), transparent 55%),
+              radial-gradient(1200px 1200px at 82% 18%, rgba(110,231,255,.22), transparent 55%),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+  display:grid;
+  place-items:center;
+}
+
+/* 1080×1920 fixed canvas */
+.canvas{
+  width:1080px;
+  height:1920px;
+  padding: 56px;
+  display:flex;
+}
+
+/* Main card */
+.card{
+  width:100%;
+  height:100%;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(900px 900px at 20% 10%, rgba(110,231,255,.10), transparent 60%),
+    radial-gradient(900px 900px at 85% 30%, rgba(124,92,255,.12), transparent 55%),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: var(--pad);
+  display:flex;
+  flex-direction:column;
+  gap: 46px;
+  overflow:hidden;
+  position:relative;
+}
+
+.header{
+  display:flex;
+  flex-direction:column;
+  gap: 18px;
+}
+
+.badge{
+  align-self:flex-start;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight:700;
+  letter-spacing:.2px;
+  font-size: 22px;
+  color: rgba(255,255,255,.92);
+  background: linear-gradient(90deg, rgba(110,231,255,.18), rgba(124,92,255,.18));
+  border: 1px solid rgba(255,255,255,.14);
+}
+
+.title{
+  margin:0;
+  font-size: var(--titleSize);
+  line-height: 1.08;
+  letter-spacing: -1.2px;
+}
+
+.subtitle{
+  margin:0;
+  color: var(--muted);
+  font-size: var(--subtitleSize);
+  line-height: 1.35;
+
+  /* 긴 문장 대비 */
+  max-width: 860px;
+}
+
+.section{
+  display:flex;
+  flex-direction:column;
+  gap: 20px;
+}
+
+.h2{
+  margin:0;
+  font-size: var(--h2Size);
+  letter-spacing: -0.3px;
+  color: rgba(255,255,255,.92);
+}
+
+.list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap: 18px;
+}
+
+.item{
+  display:flex;
+  gap: 18px;
+  padding: 22px 22px;
+  border-radius: var(--radiusSm);
+  background: linear-gradient(180deg, rgba(15,26,47,.75), rgba(12,21,40,.75));
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+.icon{
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 16px;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size: 22px;
+  color: rgba(10,16,30,.95);
+  background: linear-gradient(180deg, var(--accent), rgba(110,231,255,.65));
+}
+
+.text{
+  display:flex;
+  flex-direction:column;
+  gap: 8px;
+  min-width:0;
+}
+
+.itemTitle{
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+
+  /* 길어져도 안전 */
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.itemDesc{
+  color: var(--muted);
+  font-size: var(--bodySize);
+  line-height: 1.4;
+
+  /* 너무 길어지면 2줄까지만 */
+  display:-webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow:hidden;
+}
+
+.highlight{
+  border-radius: var(--radiusSm);
+  padding: 26px 26px;
+  background:
+    radial-gradient(700px 700px at 20% 20%, rgba(96,255,166,.10), transparent 60%),
+    linear-gradient(180deg, rgba(96,255,166,.08), rgba(255,255,255,.02));
+  border: 1px solid rgba(96,255,166,.22);
+}
+
+.highlightText{
+  margin:0;
+  font-size: 28px;
+  line-height: 1.42;
+  color: rgba(255,255,255,.92);
+}
+
+.em{
+  color: var(--good);
+  font-weight: 900;
+}
+
+.note{
+  color: rgba(255,255,255,.70);
+  font-size: 22px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.footer{
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  gap: 18px;
+}
+
+.disclaimer{
+  color: rgba(255,255,255,.72);
+  font-size: var(--smallSize);
+  line-height: 1.45;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255,255,255,.10);
+}
+
+.brandLine{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  color: rgba(255,255,255,.84);
+  font-size: 22px;
+}
+
+.brandDot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}
+
+.brandText{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
