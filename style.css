@@ -1,34 +1,32 @@
-/* ===== Brand variables (여기만 바꾸면 전체 톤 변경 가능) ===== */
 :root{
-  --bg1:#0b1220;
-  --bg2:#0f1b33;
+  /* white theme */
+  --bg:#f6f7fb;
+  --sheet:#ffffff;
+  --text:#101828;
+  --muted:#667085;
 
-  --card:#0f1a2f;
-  --card2:#0c1528;
+  --accent:#2563eb;
+  --accentSoft:#e8efff;
 
-  --text:#eef3ff;
-  --muted:#b9c7e6;
+  --border: rgba(16,24,40,.10);
+  --shadow: 0 24px 60px rgba(16,24,40,.10);
 
-  --accent:#6ee7ff;
-  --accent2:#7c5cff;
-  --good:#60ffa6;
-
-  --border: rgba(255,255,255,.10);
-  --shadow: 0 24px 60px rgba(0,0,0,.45);
-
-  --radius: 38px;
+  --radius: 34px;
   --radiusSm: 22px;
 
   --font: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo",
           "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Malgun Gothic", sans-serif;
 
-  --titleSize: 58px;
+  --titleSize: 60px;
   --subtitleSize: 28px;
   --h2Size: 30px;
+
+  --keywordSize: 40px;
+  --descSize: 22px;
   --bodySize: 26px;
   --smallSize: 22px;
 
-  --pad: 74px;
+  --pad: 72px;
 }
 
 *{ box-sizing:border-box; }
@@ -36,9 +34,10 @@ html,body{ height:100%; }
 body{
   margin:0;
   font-family: var(--font);
-  background: radial-gradient(1200px 1200px at 18% 8%, rgba(124,92,255,.30), transparent 55%),
-              radial-gradient(1200px 1200px at 82% 18%, rgba(110,231,255,.22), transparent 55%),
-              linear-gradient(180deg, var(--bg1), var(--bg2));
+  background: radial-gradient(1200px 1200px at 20% 10%, rgba(37,99,235,.10), transparent 55%),
+              radial-gradient(1200px 1200px at 82% 18%, rgba(99,102,241,.08), transparent 55%),
+              linear-gradient(180deg, var(--bg), var(--bg));
+  color: var(--text);
   display:grid;
   place-items:center;
 }
@@ -51,23 +50,18 @@ body{
   display:flex;
 }
 
-/* Main card */
-.card{
+.sheet{
   width:100%;
   height:100%;
-  border-radius: var(--radius);
-  background:
-    radial-gradient(900px 900px at 20% 10%, rgba(110,231,255,.10), transparent 60%),
-    radial-gradient(900px 900px at 85% 30%, rgba(124,92,255,.12), transparent 55%),
-    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  background: var(--sheet);
   border: 1px solid var(--border);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: var(--pad);
   display:flex;
   flex-direction:column;
-  gap: 46px;
+  gap: 44px;
   overflow:hidden;
-  position:relative;
 }
 
 .header{
@@ -78,14 +72,13 @@ body{
 
 .badge{
   align-self:flex-start;
-  padding: 12px 18px;
+  padding: 10px 16px;
   border-radius: 999px;
-  font-weight:700;
-  letter-spacing:.2px;
+  font-weight: 800;
   font-size: 22px;
-  color: rgba(255,255,255,.92);
-  background: linear-gradient(90deg, rgba(110,231,255,.18), rgba(124,92,255,.18));
-  border: 1px solid rgba(255,255,255,.14);
+  color: var(--accent);
+  background: var(--accentSoft);
+  border: 1px solid rgba(37,99,235,.18);
 }
 
 .title{
@@ -100,112 +93,105 @@ body{
   color: var(--muted);
   font-size: var(--subtitleSize);
   line-height: 1.35;
-
-  /* 긴 문장 대비 */
-  max-width: 860px;
+  max-width: 900px;
 }
 
 .section{
   display:flex;
   flex-direction:column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .h2{
   margin:0;
   font-size: var(--h2Size);
   letter-spacing: -0.3px;
-  color: rgba(255,255,255,.92);
 }
 
-.list{
-  list-style:none;
-  padding:0;
-  margin:0;
-  display:flex;
-  flex-direction:column;
-  gap: 18px;
-}
-
-.item{
-  display:flex;
-  gap: 18px;
-  padding: 22px 22px;
-  border-radius: var(--radiusSm);
-  background: linear-gradient(180deg, rgba(15,26,47,.75), rgba(12,21,40,.75));
-  border: 1px solid rgba(255,255,255,.10);
-}
-
-.icon{
-  width: 52px;
-  height: 52px;
-  flex: 0 0 52px;
-  border-radius: 16px;
+/* 3 horizontal cards */
+.grid3{
   display:grid;
-  place-items:center;
-  font-weight:900;
-  font-size: 22px;
-  color: rgba(10,16,30,.95);
-  background: linear-gradient(180deg, var(--accent), rgba(110,231,255,.65));
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 
-.text{
+.card{
+  border-radius: var(--radiusSm);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(37,99,235,.05), rgba(255,255,255,1));
+  padding: 22px;
   display:flex;
   flex-direction:column;
-  gap: 8px;
+  gap: 14px;
   min-width:0;
 }
 
-.itemTitle{
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
+.cardTop{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+}
 
-  /* 길어져도 안전 */
+.pill{
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 18px;
+  color: #ffffff;
+  background: var(--accent);
+}
+
+.keyword{
+  font-size: var(--keywordSize);
+  font-weight: 950;
+  letter-spacing: -0.6px;
+  line-height: 1.1;
+  min-width:0;
+
+  /* 긴 키워드 대비 */
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
 
-.itemDesc{
+.desc{
   color: var(--muted);
-  font-size: var(--bodySize);
-  line-height: 1.4;
+  font-size: var(--descSize);
+  line-height: 1.45;
 
-  /* 너무 길어지면 2줄까지만 */
+  /* 너무 길어지면 4줄까지만 */
   display:-webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow:hidden;
 }
 
-.highlight{
+.callout{
   border-radius: var(--radiusSm);
-  padding: 26px 26px;
-  background:
-    radial-gradient(700px 700px at 20% 20%, rgba(96,255,166,.10), transparent 60%),
-    linear-gradient(180deg, rgba(96,255,166,.08), rgba(255,255,255,.02));
-  border: 1px solid rgba(96,255,166,.22);
+  border: 1px solid rgba(37,99,235,.18);
+  background: rgba(37,99,235,.06);
+  padding: 24px;
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
 }
 
-.highlightText{
-  margin:0;
+.calloutTitle{
+  font-weight: 950;
   font-size: 28px;
-  line-height: 1.42;
-  color: rgba(255,255,255,.92);
+  letter-spacing: -0.3px;
 }
 
-.em{
-  color: var(--good);
-  font-weight: 900;
+.calloutText{
+  margin:0;
+  font-size: var(--bodySize);
+  line-height: 1.45;
+  color: rgba(16,24,40,.92);
 }
 
-.note{
-  color: rgba(255,255,255,.70);
-  font-size: 22px;
-  margin-left: 6px;
-  white-space: nowrap;
-}
+.em{ color: var(--accent); font-weight: 950; }
+.note{ color: rgba(16,24,40,.65); font-size: 22px; white-space: nowrap; }
 
 .footer{
   margin-top:auto;
@@ -215,18 +201,18 @@ body{
 }
 
 .disclaimer{
-  color: rgba(255,255,255,.72);
+  color: rgba(16,24,40,.62);
   font-size: var(--smallSize);
   line-height: 1.45;
-  padding-top: 6px;
-  border-top: 1px solid rgba(255,255,255,.10);
+  padding-top: 10px;
+  border-top: 1px solid rgba(16,24,40,.10);
 }
 
 .brandLine{
   display:flex;
   align-items:center;
   gap: 10px;
-  color: rgba(255,255,255,.84);
+  color: rgba(16,24,40,.78);
   font-size: 22px;
 }
 
@@ -234,7 +220,7 @@ body{
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  background: var(--accent);
 }
 
 .brandText{
